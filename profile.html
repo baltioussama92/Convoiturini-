@@ -1,1 +1,67 @@
-<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mon profil — Covoiturini</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/responsive.css"></head><body data-page="profile"><header class="site-header"><a class="brand" href="index.html"><span class="brand__mark">C</span><span>Covoiturini</span></a><nav class="nav"><a class="nav__link" href="index.html">Accueil</a><a class="nav__link" href="search.html">Trouver un trajet</a><a class="nav__link" href="publish.html">Publier</a></nav><div class="header-actions"><button class="icon-button" data-theme-toggle>☾</button><button class="button button--small button--ghost" data-logout>Se déconnecter</button></div></header><main class="profile-page" data-profile><section class="profile-hero glass"><div class="avatar avatar--large" data-profile-initial>A</div><div><p class="eyebrow">Votre espace</p><h1 data-profile-name>Chargement...</h1><p class="muted" data-profile-meta></p></div></section><div class="profile-stats"><div><strong data-profile-ride-count>0</strong><span>trajets publiés</span></div><div><strong data-profile-seats>0</strong><span>places disponibles</span></div><div><strong data-profile-active>0</strong><span>trajets actifs</span></div></div><section class="profile-rides"><div class="section-heading section-heading--compact"><div><p class="eyebrow">Votre activité</p><h2>Vos trajets <em>récents.</em></h2></div><a class="button button--primary button--small" href="publish.html">+ Publier</a></div><div data-profile-rides><p class="muted">Chargement de vos trajets...</p></div></section></main><script src="js/api.js"></script><script src="js/profile.js"></script><script src="js/main.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mon profil — Covoiturini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/animations.css?v=2">
+  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/bookings.css?v=1">
+  <link rel="stylesheet" href="css/booking-navigation.css?v=1">
+</head>
+<body data-page="profile">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand__mark">C</span><span>Covoiturini</span></a>
+    <nav class="nav">
+      <a class="nav__link" href="index.html" data-i18n="profile.home">Accueil</a>
+      <a class="nav__link" href="search.html" data-i18n="profile.findRide">Trouver un trajet</a>
+      <a class="nav__link" href="publish.html" data-i18n="nav.publish">Publier</a>
+      <a class="nav__link" href="#profile-bookings"><span data-i18n="profile.myBookings">Mes réservations</span><span class="notification-badge" data-notification-badge hidden></span></a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" data-theme-toggle aria-label="Changer le thème">☾</button>
+      <a class="nav__link profile-bookings-shortcut" href="#profile-bookings"><span data-i18n="profile.myBookings">Mes réservations</span><span class="notification-badge" data-notification-badge hidden></span></a>
+      <select class="language-select" data-language aria-label="Langue">
+        <option value="fr">FR</option><option value="ar">AR</option><option value="en">EN</option>
+      </select>
+      <button class="button button--small button--ghost" data-logout data-i18n="profile.logout">Se déconnecter</button>
+    </div>
+  </header>
+  <main class="profile-page" data-profile>
+    <section class="profile-hero glass">
+      <div class="avatar avatar--large" data-profile-initial>A</div>
+      <div><p class="eyebrow" data-i18n="profile.space">Votre espace</p><h1 data-profile-name>Chargement…</h1><p class="muted" data-profile-meta></p></div>
+    </section>
+    <div class="profile-stats">
+      <div><strong data-profile-ride-count>0</strong><span data-i18n="profile.ridesPublished">trajets publiés</span></div>
+      <div><strong data-profile-seats>0</strong><span data-i18n="profile.seatsAvailable">places disponibles</span></div>
+      <div><strong data-profile-active>0</strong><span data-i18n="profile.activeRides">trajets actifs</span></div>
+    </div>
+    <section class="profile-rides">
+      <div class="section-heading section-heading--compact">
+        <div><p class="eyebrow" data-i18n="profile.activity">Votre activité</p><h2 data-i18n="profile.myRides">Vos trajets récents.</h2></div>
+        <a class="button button--primary button--small" href="publish.html" data-i18n="profile.publish">+ Publier</a>
+      </div>
+      <div data-profile-rides aria-live="polite"></div>
+    </section>
+    <section class="profile-bookings" id="profile-bookings">
+      <div class="section-heading section-heading--compact"><div><p class="eyebrow" data-i18n="profile.activity">Votre activité</p><h2 data-i18n="profile.myBookings">Mes réservations</h2></div></div>
+      <div data-passenger-bookings aria-live="polite"></div>
+    </section>
+    <section class="profile-requests">
+      <div class="section-heading section-heading--compact"><div><p class="eyebrow" data-i18n="profile.activity">Votre activité</p><h2 data-i18n="profile.receivedRequests">Demandes reçues</h2></div></div>
+      <div data-driver-requests aria-live="polite"></div>
+    </section>
+  </main>
+  <div class="toast" data-profile-toast role="status" aria-live="polite"></div>
+  <script src="js/i18n.js?v=4"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/notifications.js?v=2"></script>
+  <script src="js/profile.js?v=5"></script>
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>

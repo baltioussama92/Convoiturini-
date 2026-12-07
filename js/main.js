@@ -138,21 +138,19 @@
     }
     localStorage.setItem('covoiturini-session', 'demo');
     const requestedReturn = new URLSearchParams(location.search).get('return');
-    location.href = requestedReturn ? decodeURIComponent(requestedReturn) : 'profile.html';
+    const whitelist = value => {
+      if (!value) return false;
+      if (value === 'publish.html' || value === 'profile.html') return true;
+      return /^ride\.html\?id=[1-9][0-9]*$/.test(value);
+    };
+    location.href = whitelist(requestedReturn) ? requestedReturn : 'profile.html';
   }));
 
-  const syncAuthNavbar = async () => {
-    if (!window.covoituriniApi) return;
-    const result = await window.covoituriniApi('me.php');
-    if (result.ok) {
-      const loginLink = document.querySelector('.header-actions [href="login.html"]');
-      if (loginLink) {
-        loginLink.textContent = 'Mon profil';
-        loginLink.href = 'profile.html';
-      }
-    } else if (result.status === 401) {
-      localStorage.removeItem('covoiturini-session');
+  if (localStorage.getItem('covoiturini-session') === 'demo') {
+    const loginLink = document.querySelector('.header-actions [href="login.html"]');
+    if (loginLink) {
+      loginLink.textContent = 'Mon profil';
+      loginLink.href = 'profile.html';
     }
-  };
-  syncAuthNavbar();
+  }
 })();

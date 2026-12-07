@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#102d32"><title>Inscription — Covoiturini</title>
-  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2"><link rel="stylesheet" href="css/animations.css?v=2"><link rel="stylesheet" href="css/responsive.css?v=3">
 </head>
 <body data-page="auth">
   <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -22,15 +25,15 @@
         <label for="register-gender">Genre</label>
         <select id="register-gender" required name="gender" autocomplete="sex" aria-describedby="register-gender-error"><option value="">Choisir</option><option value="female">Femme</option><option value="male">Homme</option></select><p class="field-error" id="register-gender-error" data-field-error="gender"></p>
         <label for="register-password">Mot de passe</label>
-        <input id="register-password" required name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="8 caractères minimum" aria-describedby="register-password-error"><p class="field-error" id="register-password-error" data-field-error="password"></p>
+        <div class="password-field"><input id="register-password" required name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="8 caractères minimum" aria-describedby="register-password-error"></div><p class="field-error" id="register-password-error" data-field-error="password"></p>
         <label for="register-password-confirm">Confirmer le mot de passe</label>
-        <input id="register-password-confirm" required name="password_confirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="Répéter le mot de passe" aria-describedby="register-password-confirm-error"><p class="field-error" id="register-password-confirm-error" data-field-error="password_confirm"></p>
+        <div class="password-field"><input id="register-password-confirm" required name="password_confirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" placeholder="Répéter le mot de passe" aria-describedby="register-password-confirm-error"></div><p class="field-error" id="register-password-confirm-error" data-field-error="password_confirm"></p>
         <button class="button button--primary button--full" type="submit" data-submit-button>Créer mon compte <span aria-hidden="true">↗</span></button>
       </form>
       <p class="auth-switch">Déjà membre ? <a href="login.html">Se connecter</a></p>
     </div>
     <div class="auth-art" aria-hidden="true"><div class="auth-art__circle"></div><span>👋</span><p>Bienvenue dans<br><em>la communauté.</em></p></div>
   </main>
-  <script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/i18n.js"></script><script src="js/main.js"></script>
+  <script src="js/api.js?v=2"></script><script src="js/auth.js?v=2"></script><script src="js/i18n.js?v=2"></script><script src="js/main.js?v=2"></script>
 </body>
 </html>

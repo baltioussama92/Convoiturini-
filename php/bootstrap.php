@@ -29,7 +29,11 @@ function input_data(): array
 
 function respond(array $payload, int $status = 200): void
 {
-    http_response_code($status);
+    if ($status === 419) {
+        header('HTTP/1.1 419 Page Expired', true, 419);
+    } else {
+        http_response_code($status);
+    }
     $escape = function ($value) use (&$escape) {
         if (is_string($value)) {
             return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

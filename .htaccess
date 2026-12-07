@@ -1,5 +1,7 @@
 Options -Indexes
 DirectoryIndex index.html
 AddDefaultCharset UTF-8
+AddType text/css .css
+AddType application/javascript .js
 php_flag display_errors Off
 php_flag log_errors On

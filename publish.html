@@ -1,3 +1,103 @@
-<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Publier un trajet — Covoiturini</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/responsive.css"></head><body data-page="publish"><header class="site-header"><a class="brand" href="index.html"><span class="brand__mark">C</span><span>Covoiturini</span></a><nav class="nav"><a class="nav__link" href="index.html">Accueil</a><a class="nav__link" href="search.html">Trouver un trajet</a><a class="nav__link is-active" href="publish.html">Publier</a></nav><div class="header-actions"><button class="icon-button" data-theme-toggle>☾</button><a class="button button--small button--ghost" href="login.html">Se connecter</a></div></header><main class="form-page"><div class="form-intro"><p class="eyebrow">Un trajet qui compte</p><h1>Publiez votre <em>route.</em></h1><p>Quelques informations suffisent pour ouvrir les portes de votre voiture.</p><div class="progress"><span class="is-active">1</span><i></i><span>2</span><i></i><span>3</span></div></div><form class="publish-form glass" data-publish-form><div class="form-step is-active" data-step="1"><h2>Votre itinéraire</h2><p class="muted">Dites-nous d'où vous partez et où vous allez.</p><label>Titre du trajet<input required name="title" minlength="3" maxlength="100" placeholder="Ex. Tous les matins vers le centre"></label><div class="form-grid"><label>Départ<input required name="from" list="cities" placeholder="Ville de départ"></label><label>Destination<input required name="to" list="cities" placeholder="Ville d'arrivée"></label></div><div class="place-search-wrap"><input id="place-search" class="place-search" type="search" placeholder="Rechercher une ville ou une rue" aria-label="Rechercher une ville ou une rue"><div class="place-results" data-place-results></div></div><div id="publish-map" class="publish-map mini-map" aria-label="Carte de Tunisie"></div><button type="button" class="button button--ghost button--full" data-location>Utiliser ma position</button><p class="map-selection muted" data-map-selection>Aucun point sélectionné</p><p class="route-summary" data-route-summary>Le trajet apparaîtra ici</p><button type="button" class="button button--primary button--full" data-next>Continuer <span>→</span></button></div><div class="form-step" data-step="2"><h2>Quand partez-vous ?</h2><div class="form-grid"><label>Date<input required type="date" name="date"></label><label>Heure<input required type="time" name="time" value="08:00"></label></div><label>Places disponibles<input type="number" min="1" max="8" value="3" name="seats"></label><label>Participation par personne<input type="number" min="0" max="9999.99" step="0.01" value="5" name="price"><small>Prix conseillé : 3 à 30 TND</small></label>
-<label>Passagers acceptés<select name="gender_allowed"><option value="both">Hommes et femmes</option><option value="male">Hommes</option><option value="female">Femmes</option></select></label>
-<label class="check-row"><input type="checkbox" name="is_recurring"> Trajet récurrent</label><div class="step-actions"><button type="button" class="button button--ghost" data-prev>← Retour</button><button type="button" class="button button--primary" data-next>Continuer <span>→</span></button></div></div><div class="form-step" data-step="3"><h2>Un dernier détail</h2><p class="muted">Vérifiez votre trajet avant de le partager.</p><div class="summary-card"><span>Votre trajet</span><strong data-summary-route>Départ → Destination</strong><p><span data-summary-date>À définir</span> · <span data-summary-seats>3 places</span> · <span data-summary-price>5 TND</span></p></div><label>Votre numéro de téléphone<input required name="phone" inputmode="tel" autocomplete="tel" placeholder="+216 12 345 678" pattern="(?:\+216\s?)?[234579][0-9]{7}"></label><label class="check-row"><input type="checkbox" required> J'accepte les règles de la communauté</label><div class="step-actions"><button type="button" class="button button--ghost" data-prev>← Retour</button><button type="submit" class="button button--primary">Publier le trajet <span>↗</span></button></div></div></form></main><datalist id="cities"><option>Tunis</option><option>Ariana</option><option>Manouba</option><option>Sousse</option><option>Sfax</option><option>Gabès</option></datalist><div class="toast" data-toast></div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="js/i18n.js"></script><script src="js/api.js"></script><script src="js/data.js"></script><script src="js/map.js"></script><script src="js/publish.js"></script><script src="js/main.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102d32">
+  <title>Publier un trajet — Covoiturini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/animations.css?v=2">
+  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/map-fixes.css?v=1">
+</head>
+<body data-page="publish">
+  <header class="site-header" data-header>
+    <a class="brand" href="index.html" aria-label="Covoiturini - accueil"><span class="brand__mark">C</span><span>Covoiturini</span></a>
+    <nav class="nav" aria-label="Navigation principale"><a class="nav__link" href="index.html">Accueil</a><a class="nav__link" href="search.html">Trouver un trajet</a><a class="nav__link is-active" href="publish.html">Publier</a></nav>
+    <div class="header-actions"><button class="icon-button" type="button" data-theme-toggle aria-label="Changer de thème">☾</button><a class="button button--small button--ghost hide-mobile" href="login.html">Se connecter</a></div>
+  </header>
+  <main class="form-page">
+    <div class="form-intro"><p class="eyebrow">Un trajet qui compte</p><h1>Publiez votre <em>route.</em></h1><p>Quelques informations suffisent pour ouvrir les portes de votre voiture.</p><div class="progress" aria-label="Progression"><span class="is-active">1</span><i></i><span>2</span><i></i><span>3</span></div></div>
+    <form class="publish-form glass" data-publish-form novalidate>
+      <div class="form-step is-active" data-step="1">
+        <h2>Votre itinéraire</h2>
+        <p class="muted">Placez vos deux points sur la carte puis calculez la route.</p>
+        <label for="publish-title">Titre du trajet</label>
+        <input id="publish-title" required name="title" minlength="3" maxlength="100" placeholder="Ex. Tous les matins vers le centre" autocomplete="off">
+        <p class="field-error" data-field-error="title"></p>
+
+        <div class="publish-layout">
+          <aside class="publish-fields">
+            <div class="route-location-fields">
+              <label for="from">Départ</label>
+              <input id="from" name="from" required placeholder="Cliquez sur la carte" autocomplete="off">
+              <p class="field-error" data-field-error="from"></p>
+              <label for="place-start">Rechercher le départ</label>
+              <div class="place-search-wrap"><input id="place-start" class="place-search" type="search" autocomplete="off" placeholder="Ville ou rue de départ" aria-label="Rechercher le départ"><div class="place-results" data-start-results></div></div>
+
+              <button class="swap-button place-swap" type="button" data-swap-place aria-label="Inverser départ et destination">⇄</button>
+
+              <label for="to">Destination</label>
+              <input id="to" name="to" required placeholder="Cliquez sur la carte" autocomplete="off">
+              <p class="field-error" data-field-error="to"></p>
+              <label for="place-end">Rechercher la destination</label>
+              <div class="place-search-wrap"><input id="place-end" class="place-search" type="search" autocomplete="off" placeholder="Ville ou rue de destination" aria-label="Rechercher la destination"><div class="place-results" data-end-results></div></div>
+
+              <div class="place-mode" aria-label="Point à déplacer">
+                <button type="button" class="is-active" data-place-mode="start">Placer : Départ</button>
+                <button type="button" data-place-mode="end">Destination</button>
+              </div>
+              <button type="button" class="button button--ghost location-button" data-location><span aria-hidden="true">◎</span><span data-location-label>Utiliser ma position</span></button>
+              <button type="button" class="text-button reset-button" data-reset>Réinitialiser</button>
+            </div>
+          </aside>
+
+          <section class="publish-map-panel" aria-label="Carte du trajet">
+            <div class="map-instruction" data-map-instruction>Cliquez pour placer le départ</div>
+            <button type="button" class="map-expand" data-map-expand aria-label="Afficher la carte en plein écran">⛶</button>
+            <div id="publish-map" class="publish-map" aria-label="Carte de Tunisie"></div>
+            <div class="map-status" aria-live="polite">
+              <p class="map-selection" data-map-selection>Aucun point sélectionné</p>
+              <p class="route-summary" data-route-summary>Le trajet apparaîtra ici</p>
+              <p class="map-error" data-map-error></p>
+              <button type="button" class="text-button" data-route-retry hidden>Réessayer le calcul</button>
+            </div>
+          </section>
+        </div>
+        <button type="button" class="button button--primary button--full publish-continue" data-next disabled>Continuer <span aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="form-step" data-step="2">
+        <h2>Quand partez-vous ?</h2>
+        <div class="form-grid"><label>Date<button type="button" class="date-picker__button" data-date-picker data-date-target="ride-date">jj/mm/aaaa</button><input required name="date" id="ride-date" type="hidden"></label><label>Heure<input required type="time" name="time" value="08:00"></label></div>
+        <label>Places disponibles<input type="number" min="1" max="8" value="3" name="seats"></label>
+        <label>Participation par personne<input type="number" min="0" max="9999.99" step="0.01" value="5" name="price"></label>
+        <label>Passagers acceptés<select name="gender_allowed"><option value="both">Hommes et femmes</option><option value="male">Hommes</option><option value="female">Femmes</option></select></label>
+        <label class="check-row"><input type="checkbox" name="is_recurring"> Trajet récurrent</label>
+        <div class="step-actions"><button type="button" class="button button--ghost" data-prev>← Retour</button><button type="button" class="button button--primary" data-next>Continuer <span>→</span></button></div>
+      </div>
+
+      <div class="form-step" data-step="3">
+        <h2>Un dernier détail</h2>
+        <div class="summary-card"><span>Votre trajet</span><strong data-summary-route>Départ → Destination</strong><p><span data-summary-date>À définir</span> · <span data-summary-seats>3 places</span> · <span data-summary-price>5 TND</span></p></div>
+        <label>Votre numéro de téléphone<input required name="phone" inputmode="tel" autocomplete="tel" placeholder="+216 12 345 678" pattern="(?:\+216\s?)?[234579][0-9]{7}"></label>
+        <label class="check-row"><input type="checkbox" required> J'accepte les règles de la communauté</label>
+        <div class="step-actions"><button type="button" class="button button--ghost" data-prev>← Retour</button><button type="submit" class="button button--primary">Publier le trajet <span>↗</span></button></div>
+      </div>
+    </form>
+  </main>
+  <div class="toast" data-toast></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/i18n.js?v=2"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/map.js?v=4"></script>
+  <script src="js/date-picker.js?v=2"></script>
+  <script src="js/publish.js?v=3"></script>
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+.profile-bookings-shortcut{display:none}
+@media(max-width:900px){.profile-bookings-shortcut{display:inline-flex}}

@@ -14,6 +14,14 @@ if ($titleLength < 3 || preg_match('/[<>\"]/', $title) || strip_tags($title) !==
 }
 $startName = string_field($data, 'start_name', 120);
 $endName = string_field($data, 'end_name', 120);
+$cleanLocationName = static function (string $name): string {
+    $name = preg_replace('/(Gouvernorat|Governorate)/iu', '', $name) ?? $name;
+    $name = str_replace('ولاية', '', $name);
+    $name = preg_replace('/\s+/u', ' ', $name) ?? $name;
+    return trim($name, " \t\n\r\0\x0B,،-");
+};
+$startName = $cleanLocationName($startName);
+$endName = $cleanLocationName($endName);
 $rideDate = string_field($data, 'ride_date', 10);
 $rideTime = string_field($data, 'ride_time', 8);
 $phone = string_field($data, 'phone', 20);
@@ -71,7 +79,8 @@ if (abs($points[0]['lat'] - $startLat) > 0.01 || abs($points[0]['lng'] - $startL
 if (!in_array($genderAllowed, ['male', 'female', 'both'], true)) {
     respond(['ok' => false, 'error' => 'invalid_gender_allowed'], 422);
 }
-if (preg_match('/[<>\"]/', $startName) || preg_match('/[<>\"]/', $endName)) {
+if ($startName === '' || $endName === ''
+    || preg_match('/[<>\"]/', $startName) || preg_match('/[<>\"]/', $endName)) {
     respond(['ok' => false, 'error' => 'invalid_location_name'], 422);
 }
 

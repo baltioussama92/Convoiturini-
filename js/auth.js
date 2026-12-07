@@ -2,7 +2,8 @@
   const form = document.querySelector('[data-auth-form]');
   if (!form) return;
   const password = form.querySelector('input[name="password"]');
-  if (password) {
+  const isRegister = form.dataset.authMode === 'register';
+  if (password && isRegister) {
     const meter = document.createElement('div');
     meter.className = 'password-meter';
     meter.setAttribute('aria-label', 'Force du mot de passe');
@@ -13,16 +14,28 @@
       meter.dataset.score = String(score);
     });
   }
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'password-toggle';
-  toggle.textContent = 'Voir';
-  toggle.setAttribute('aria-label', 'Afficher le mot de passe');
-  password?.parentElement?.append(toggle);
-  toggle.addEventListener('click', () => {
-    if (!password) return;
-    const visible = password.type === 'text';
-    password.type = visible ? 'password' : 'text';
-    toggle.textContent = visible ? 'Voir' : 'Masquer';
-  });
+  const bindPasswordToggle = input => {
+    if (!input) return;
+    const existingWrapper = input.closest('.password-field');
+    const passwordWrapper = existingWrapper || document.createElement('div');
+    if (!existingWrapper) {
+      passwordWrapper.className = 'password-field';
+      input.before(passwordWrapper);
+      passwordWrapper.append(input);
+    }
+    const eye = document.createElement('button');
+    eye.type = 'button';
+    eye.className = 'password-toggle';
+    eye.innerHTML = '<span aria-hidden="true">◉</span>';
+    eye.setAttribute('aria-label', 'Afficher le mot de passe');
+    passwordWrapper.append(eye);
+    eye.addEventListener('click', () => {
+      const visible = input.type === 'text';
+      input.type = visible ? 'password' : 'text';
+      eye.innerHTML = visible ? '<span aria-hidden="true">◉</span>' : '<span aria-hidden="true">◎</span>';
+      eye.setAttribute('aria-label', visible ? 'Afficher le mot de passe' : 'Masquer le mot de passe');
+    });
+  };
+  bindPasswordToggle(password);
+  bindPasswordToggle(form.querySelector('input[name="password_confirm"]'));
 })();

@@ -40,17 +40,72 @@
     return map;
   }
 
+  function createPin(type) {
+    const isStart = type === 'start';
+    const label = isStart ? 'A' : 'B';
+    const tooltip = isStart ? 'Départ' : 'Arrivée';
+    return L.divIcon({
+      className: `pin pin--${type}`,
+      html: `<span class="pin__body" aria-label="${tooltip}"><span class="pin__label">${label}</span></span>`,
+      iconSize: [36, 46],
+      iconAnchor: [18, 43],
+      popupAnchor: [0, -42],
+      tooltipAnchor: [0, -22],
+    });
+  }
+
+  function cleanCityName(value) {
+    return String(value || '')
+      .replace(/\b(?:Gouvernorat|Governorate)\b|ولاية/giu, '')
+      .replace(/\s+/g, ' ')
+      .replace(/^[\s,،-]+|[\s,،-]+$/g, '')
+      .trim();
+  }
+
+  function cityNameFromAddress(address, fallback) {
+    for (const name of [address.city, address.town, address.village, address.suburb, address.county]) {
+      const cleanName = cleanCityName(name);
+      if (cleanName) return cleanName;
+    }
+    return cleanCityName(String(fallback || '').split(',')[0]);
+  }
+
+  function drawRoute(map, points, color) {
+    if (!map) return null;
+    const line = L.polyline(points, {
+      color: color || '#e65d50',
+      weight: 5,
+      opacity: 0.9,
+      lineJoin: 'round',
+    }).addTo(map);
+    animateRoute(line);
+    map.fitBounds(line.getBounds(), { padding: [40, 40] });
+    return line;
+  }
+
+  function drawPinConnectors(map, startPoint, endPoint, routePoints) {
+    if (!map || !routePoints || routePoints.length < 2) return [];
+    const start = [startPoint.lat, startPoint.lng];
+    const end = [endPoint.lat, endPoint.lng];
+    const first = routePoints[0];
+    const last = routePoints[routePoints.length - 1];
+    const connectors = [];
+    if (L.latLng(start).distanceTo(L.latLng(first)) > 120) {
+      connectors.push(L.polyline([start, first], { color: '#1f7771', weight: 3, dashArray: '6 8', opacity: 0.9 }).addTo(map));
+    }
+    if (L.latLng(end).distanceTo(L.latLng(last)) > 120) {
+      connectors.push(L.polyline([last, end], { color: '#e65d50', weight: 3, dashArray: '6 8', opacity: 0.9 }).addTo(map));
+    }
+    return connectors;
+  }
+
   function setTileTheme(map) {
-    if (map._covoituriniTiles) map.removeLayer(map._covoituriniTiles);
-    const dark = document.body.classList.contains('dark');
+    if (map._covoituriniTiles) return map._covoituriniTiles;
     map._covoituriniTiles = L.tileLayer(
-      dark
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-      dark
-        ? { subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO', maxZoom: 20 }
-        : { attribution: '&copy; OpenStreetMap contributors', maxZoom: 19 }
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      { attribution: '&copy; OpenStreetMap contributors', maxZoom: 19 }
     ).addTo(map);
+    return map._covoituriniTiles;
   }
 
   function switchTilesForTheme() {
@@ -69,13 +124,14 @@
         if (cache.has(key)) return resolve(cache.get(key));
         if (placeController) placeController.abort();
         placeController = new AbortController();
-        const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=tn&limit=5&accept-language=${encodeURIComponent(language)}&q=${encodeURIComponent(query)}`;
+        const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&countrycodes=tn&limit=5&accept-language=${encodeURIComponent(language)}&q=${encodeURIComponent(query)}`;
         try {
           const response = await fetch(url, { signal: placeController.signal });
           if (!response.ok) throw new Error('Nominatim failed');
           const data = await response.json();
           const list = data.map(place => ({
             name: place.display_name,
+            cityName: cityNameFromAddress(place.address || {}, place.display_name),
             lat: parseFloat(place.lat),
             lng: parseFloat(place.lon),
           }));
@@ -89,6 +145,7 @@
             const payload = await fallback.json();
             const list = (payload.cities || []).map(city => ({
               name: language === 'ar' ? city.name_ar : city.name_fr,
+              cityName: cleanCityName(language === 'ar' ? city.name_ar : city.name_fr),
               lat: parseFloat(city.lat),
               lng: parseFloat(city.lng),
             }));
@@ -112,8 +169,29 @@
       clearTimeout(timer);
       if (!response.ok) throw new Error('Reverse geocoding failed');
       const data = await response.json();
-      const address = data.address || {};
-      return address.city || address.town || address.village || address.suburb || address.state || data.display_name || `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+      const addressName = cityNameFromAddress(data.address || {});
+      if (addressName) return addressName;
+      try {
+        const cityResponse = await fetch('php/cities.php');
+        if (!cityResponse.ok) throw new Error('City lookup failed');
+        const cityPayload = await cityResponse.json();
+        let nearest = null;
+        let nearestDistance = Infinity;
+        (cityPayload.cities || []).forEach(city => {
+          const cityLat = parseFloat(city.lat);
+          const cityLng = parseFloat(city.lng);
+          const distance = L.latLng(lat, lng).distanceTo(L.latLng(cityLat, cityLng));
+          if (distance < nearestDistance) {
+            nearestDistance = distance;
+            nearest = city;
+          }
+        });
+        if (nearest && nearestDistance < 5000) {
+          return language === 'ar' ? nearest.name_ar : nearest.name_fr;
+        }
+      } catch {}
+      const displayName = cleanCityName(String(data.display_name || '').split(',')[0]);
+      return displayName || `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
     } catch {
       try {
         const fallback = await fetch('php/cities.php');
@@ -127,7 +205,9 @@
             nearest = city;
           }
         });
-        return nearest ? (language === 'ar' ? nearest.name_ar : nearest.name_fr) : `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+        return nearest
+          ? cleanCityName(language === 'ar' ? nearest.name_ar : nearest.name_fr)
+          : `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
       } catch {
         return `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
       }
@@ -229,6 +309,7 @@
 
   const module = {
     createMap,
+    createPin,
     setTileTheme,
     switchTilesForTheme,
     searchPlace,
@@ -236,6 +317,7 @@
     simplify,
     getRoute,
     drawRoute,
+    drawPinConnectors,
     drawRideLines,
     addToast,
   };

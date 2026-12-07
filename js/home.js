@@ -20,6 +20,18 @@
       const element = document.querySelector(`[data-stat="${key}"]`);
       if (element) element.textContent = Number(value).toLocaleString('fr-FR');
     });
+    const rides = Number(stats.rides_published || 0);
+    const seats = Number(stats.seats_shared || 0);
+    const trust = document.querySelector('[data-trust-strip]');
+    const badge = document.querySelector('[data-live-badge]');
+    if (rides > 0 && trust) {
+      trust.hidden = false;
+      document.querySelector('[data-live-rides]').textContent = rides.toLocaleString('fr-FR');
+    }
+    if (seats > 0 && badge) {
+      badge.hidden = false;
+      document.querySelector('[data-live-seats]').textContent = seats.toLocaleString('fr-FR');
+    }
   };
 
   const popularContainer = document.querySelector('[data-popular-routes]');

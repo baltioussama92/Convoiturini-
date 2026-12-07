@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/animations.css?v=2">
+  <link rel="stylesheet" href="css/responsive.css?v=3">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -46,26 +46,26 @@
       <div class="hero__visual reveal reveal--delay">
         <div class="hero__sun"></div><div class="route route--main"></div><div class="route route--secondary"></div>
         <div class="car car--one">🚙</div><div class="car car--two">🚗</div><div class="map-pin map-pin--tunis">Tunis</div><div class="map-pin map-pin--sousse">Sousse</div><div class="map-pin map-pin--sfax">Sfax</div>
-        <div class="hero__card glass"><strong>+ 2 840</strong><span>places partagées ce mois</span><small>↗ 18,4%</small></div>
+        <div class="hero__card glass" data-live-badge hidden><strong data-live-seats>0</strong><span>places partagées</span></div>
       </div>
       <form class="search-card glass reveal" data-search-form>
         <div class="search-card__field"><label for="from" data-i18n="search.from">Départ</label><input id="from" name="from" list="cities" placeholder="D'où partez-vous ?" required></div>
         <button class="swap-button" type="button" data-swap aria-label="Inverser le trajet">⇄</button>
         <div class="search-card__field"><label for="to" data-i18n="search.to">Destination</label><input id="to" name="to" list="cities" placeholder="Où allez-vous ?" required></div>
-        <div class="search-card__field search-card__field--date"><label for="date" data-i18n="search.date">Date</label><input id="date" name="date" type="date"></div>
+        <div class="search-card__field search-card__field--date"><label for="date-display" data-i18n="search.date">Date</label><button class="date-picker__button" id="date-display" type="button" data-date-picker data-date-target="date">jj/mm/aaaa</button><input id="date" name="date" type="hidden"></div>
         <button class="button button--primary search-card__submit" type="submit" data-i18n="search.button">Rechercher <span>↗</span></button>
       </form>
       <datalist id="cities"><option>Tunis</option><option>Ariana</option><option>Manouba</option><option>Sousse</option><option>Sfax</option><option>Gabès</option><option>Nabeul</option><option>Bizerte</option><option>Monastir</option><option>Kairouan</option></datalist>
     </section>
 
-    <section class="trust-strip"><span>Déjà sur la route</span><strong>12 500+</strong><span>conducteurs et passagers heureux</span><div class="avatars"><i>👩🏻</i><i>👨🏽</i><i>👩🏿</i><i>+12k</i></div></section>
+    <section class="trust-strip" data-trust-strip hidden><span>Déjà sur la route</span><strong data-live-rides>0</strong><span>trajets disponibles</span></section>
 
     <section class="section section--light" id="how">
       <div class="section-heading reveal"><div><p class="eyebrow">Simple comme bonjour</p><h2 data-i18n="how.title">Votre trajet,<br><em>en trois mouvements.</em></h2></div><p data-i18n="how.text">Moins de dépenses, moins de voitures, plus de rencontres. Covoiturini rend le partage naturel.</p></div>
       <div class="steps">
         <svg class="steps__line" viewBox="0 0 900 80" aria-hidden="true"><path d="M30 45 C230 45,260 20,450 45 S720 70,870 35"/></svg>
         <article class="step reveal"><span class="step__number">01</span><div class="step__icon">⌕</div><h3 data-i18n="how.one.title">Trouvez votre trajet</h3><p data-i18n="how.one.text">Indiquez où vous allez. Notre communauté a peut-être déjà une place pour vous.</p></article>
-        <article class="step reveal reveal--delay"><span class="step__number">02</span><div class="step__icon">♧</div><h3 data-i18n="how.two.title">Faites connaissance</h3><p data-i18n="how.two.text">Consultez les profils, les avis et choisissez la personne qui vous ressemble.</p></article>
+        <article class="step reveal reveal--delay"><span class="step__number">02</span><div class="step__icon step__icon--people" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="17" r="7"/><circle cx="33" cy="19" r="5"/><path d="M5 39c1-9 5-13 12-13s11 4 12 13M25 39c1-7 4-10 9-10 5 0 8 3 9 10"/></svg></div><h3 data-i18n="how.two.title">Faites connaissance</h3><p data-i18n="how.two.text">Consultez les profils, les avis et choisissez la personne qui vous ressemble.</p></article>
         <article class="step reveal reveal--delay-2"><span class="step__number">03</span><div class="step__icon">↗</div><h3 data-i18n="how.three.title">Partagez la route</h3><p data-i18n="how.three.text">Réservez votre place et profitez d'un trajet plus humain et plus léger.</p></article>
       </div>
     </section>
@@ -83,6 +83,6 @@
     <section class="section faq-section"><div class="section-heading section-heading--compact reveal"><div><p class="eyebrow">Questions fréquentes</p><h2>On vous <em>éclaire.</em></h2></div></div><div class="faq reveal"><details open><summary>Est-ce que Covoiturini est gratuit ? <span>+</span></summary><p>La recherche et la publication sont gratuites. Le prix affiché est une participation aux frais décidée par le conducteur.</p></details><details><summary>Comment choisir un conducteur ? <span>+</span></summary><p>Chaque profil présente ses informations et ses évaluations. Vous gardez toujours le choix de confirmer ou non.</p></details><details><summary>Mes données sont-elles protégées ? <span>+</span></summary><p>Votre numéro reste masqué jusqu'à ce que vous décidiez de le partager avec l'autre membre.</p></details></div></section>
   </main>
   <footer class="footer"><div class="footer__brand"><a class="brand" href="index.html"><span class="brand__mark">C</span><span>Covoiturini</span></a><p>La route nous rapproche.</p></div><div><h4>Découvrir</h4><a href="search.html">Trouver un trajet</a><a href="publish.html">Publier un trajet</a></div><div><h4>La communauté</h4><a href="profile.html">Mon profil</a><a href="#">Sécurité</a></div><div><h4>Suivez-nous</h4><div class="socials"><a href="#">ig</a><a href="#">in</a><a href="#">fb</a></div></div><small>© 2025 Covoiturini · Fait avec soin en Tunisie</small></footer>
-  <script src="js/i18n.js"></script><script src="js/animations.js"></script><script src="js/api.js"></script><script src="js/home.js"></script><script src="js/main.js"></script>
+  <script src="js/i18n.js?v=2"></script><script src="js/date-picker.js?v=2"></script><script src="js/animations.js?v=2"></script><script src="js/api.js?v=2"></script><script src="js/home.js?v=2"></script><script src="js/main.js?v=2"></script>
 </body>
 </html>

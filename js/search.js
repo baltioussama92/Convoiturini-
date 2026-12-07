@@ -114,11 +114,15 @@
       searchMarkers.forEach(marker => searchMap.removeLayer(marker));
       searchMarkers = [];
       if (from) {
-        searchMarkers.push(L.marker([from.lat, from.lng], { title: 'Départ' }).addTo(searchMap));
+        const startMarker = L.marker([from.lat, from.lng], { icon: CovoituriniMap.createPin('start') }).addTo(searchMap);
+        startMarker.bindTooltip('Départ', { permanent: true, direction: 'top', offset: [0, -44] });
+        searchMarkers.push(startMarker);
         searchMarkers.push(L.circle([from.lat, from.lng], { radius: 3000, color: '#1f7771', fillOpacity: 0.08 }).addTo(searchMap));
       }
       if (to) {
-        searchMarkers.push(L.marker([to.lat, to.lng], { title: 'Destination' }).addTo(searchMap));
+        const endMarker = L.marker([to.lat, to.lng], { icon: CovoituriniMap.createPin('end') }).addTo(searchMap);
+        endMarker.bindTooltip('Arrivée', { permanent: true, direction: 'top', offset: [0, -44] });
+        searchMarkers.push(endMarker);
         searchMarkers.push(L.circle([to.lat, to.lng], { radius: 3000, color: '#e65d50', fillOpacity: 0.08 }).addTo(searchMap));
       }
     }

@@ -1,1 +1,84 @@
-<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Détails du trajet — Covoiturini</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/animations.css"><link rel="stylesheet" href="css/responsive.css"><link rel="stylesheet" href="css/responsive.css"></head><body><header class="site-header"><a class="brand" href="index.html"><span class="brand__mark">C</span><span>Covoiturini</span></a><nav class="nav"><a class="nav__link" href="search.html">← Retour aux trajets</a></nav><div class="header-actions"><button class="icon-button" data-theme-toggle>☾</button></div></header><main class="ride-page" data-ride-details><div id="ride-map" class="ride-map mini-map" aria-label="Carte du trajet"></div><section class="ride-details glass"><p class="eyebrow" data-ride-schedule>Chargement...</p><h1><span data-ride-start>Départ</span> <em>→</em> <span data-ride-end>Destination</span></h1><div class="ride-meta"><span data-ride-duration>⏱ —</span><span data-ride-distance>↗ —</span><span data-ride-seats>♙ —</span></div><hr><div class="driver"><div class="avatar" data-ride-initial>?</div><div><strong data-ride-driver>Chargement...</strong><p>Trajet publié par votre communauté</p></div><span class="price" data-ride-price>— <small>TND</small></span></div><button class="button button--primary button--full">Demander une place <span>↗</span></button></section></main><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="js/api.js"></script><script src="js/map.js"></script><script src="js/ride.js"></script><script src="js/main.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Détails du trajet — Covoiturini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/animations.css?v=2">
+  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/map-fixes.css?v=1">
+  <link rel="stylesheet" href="css/bookings.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand__mark">C</span><span>Covoiturini</span></a>
+    <nav class="nav"><a class="nav__link" href="search.html" data-i18n="booking.backToSearch">Retour aux trajets</a></nav>
+    <div class="header-actions">
+      <a class="nav__link" href="profile.html"><span data-i18n="profile.myProfile">Mon profil</span><span class="notification-badge" data-notification-badge hidden></span></a>
+      <button class="icon-button" data-theme-toggle aria-label="Changer le thème">☾</button>
+      <select class="language-select" data-language aria-label="Langue">
+        <option value="fr">FR</option><option value="ar">AR</option><option value="en">EN</option>
+      </select>
+    </div>
+  </header>
+  <main class="ride-page" data-ride-details aria-busy="true">
+    <div id="ride-map" class="ride-map mini-map" aria-label="Carte du trajet"></div>
+    <section class="ride-details glass">
+      <p class="eyebrow" data-ride-schedule data-i18n="booking.loading">Chargement du trajet…</p>
+      <h1><span data-ride-start data-i18n="booking.departure">Départ</span> <em>→</em> <span data-ride-end data-i18n="booking.destination">Arrivée</span></h1>
+      <div class="ride-meta">
+        <span data-ride-duration>⏱ —</span>
+        <span data-ride-distance>↗ —</span>
+        <span class="seat-indicator" data-seat-indicator>
+          <span data-ride-seats>—</span>
+          <span class="seat-progress" data-seat-progress role="img"></span>
+        </span>
+      </div>
+      <hr>
+      <div class="driver">
+        <div class="avatar" data-ride-initial>?</div>
+        <div><strong data-ride-driver>Chargement…</strong><p data-i18n="booking.driverCommunity">Trajet publié par votre communauté</p></div>
+        <span class="price" data-ride-price>— <small>TND</small></span>
+      </div>
+      <div data-booking-action></div>
+      <section class="owner-requests" data-owner-requests hidden>
+        <h2 data-i18n="booking.manage">Gérer les demandes</h2>
+        <div data-owner-request-list></div>
+      </section>
+    </section>
+  </main>
+  <dialog class="booking-dialog" data-booking-dialog aria-labelledby="booking-dialog-title">
+    <form class="booking-dialog__content" data-booking-form>
+      <h2 id="booking-dialog-title" data-i18n="booking.modalTitle">Demander une place</h2>
+      <label for="booking-seats" data-i18n="booking.seats">Nombre de places</label>
+      <div class="seat-stepper">
+        <button type="button" data-seat-step="-1" data-i18n-aria="booking.decrease" aria-label="Diminuer le nombre de places">−</button>
+        <input id="booking-seats" name="seats" type="number" min="1" max="1" step="1" value="1" required>
+        <button type="button" data-seat-step="1" data-i18n-aria="booking.increase" aria-label="Augmenter le nombre de places">+</button>
+      </div>
+      <p class="booking-total"><span data-i18n="booking.total">Total</span>: <strong data-booking-total>0 TND</strong></p>
+      <label for="booking-message" data-i18n="booking.message">Message facultatif</label>
+      <textarea id="booking-message" name="message" data-booking-message data-i18n-placeholder="booking.messagePlaceholder" maxlength="255" rows="3" placeholder="Un mot pour le conducteur…"></textarea>
+      <p class="character-count"><span data-message-count>0</span>/255</p>
+      <p class="booking-error" data-booking-error role="alert" hidden></p>
+      <div class="booking-dialog__actions">
+        <button class="button button--primary" type="submit" data-booking-confirm data-i18n="booking.confirm">Confirmer</button>
+        <button class="button button--ghost" type="button" data-booking-close data-i18n="booking.cancel">Annuler</button>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" data-booking-toast role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/i18n.js?v=4"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/notifications.js?v=2"></script>
+  <script src="js/map.js?v=4"></script>
+  <script src="js/ride.js?v=5"></script>
+  <script src="js/main.js?v=2"></script>
+</body>
+</html>
